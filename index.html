@@ -3,313 +3,244 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Repertório Musical | Playlists Spotify</title>
+  <title>Minhas Playlists no Spotify</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }
-
     body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: #121212;
       color: #ffffff;
-      padding: 24px 16px 48px;
+      margin: 0;
+      padding: 20px;
     }
-
     .container {
-      max-width: 1000px;
+      max-width: 1200px;
       margin: 0 auto;
     }
-
-    header {
+    h1 {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 20px;
+      font-size: 2rem;
     }
-
-    header h1 {
-      font-size: 1.8rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-      letter-spacing: -0.5px;
+    .search-box {
+      max-width: 500px;
+      margin: 0 auto 30px auto;
+      position: relative;
     }
-
-    header h1 span {
-      color: #1DB954;
-    }
-
-    header p {
-      color: #b3b3b3;
-      font-size: 0.95rem;
-    }
-
-    .filtros {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 28px;
-    }
-
-    .filtro-btn {
-      background-color: #282828;
+    .search-box input {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 50px;
+      border: 2px solid #282828;
+      background-color: #181818;
       color: #ffffff;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      font-size: 1rem;
+      outline: none;
+      box-sizing: border-box;
+      transition: border-color 0.3s;
     }
-
-    .filtro-btn:hover, .filtro-btn.ativo {
-      background-color: #1DB954;
-      color: #000000;
+    .search-box input:focus {
+      border-color: #1DB954;
     }
-
+    .search-box input::placeholder {
+      color: #888888;
+    }
+    .no-results {
+      text-align: center;
+      color: #b3b3b3;
+      font-size: 1.1rem;
+      display: none;
+      margin: 40px 0;
+    }
     .grid-playlists {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
     }
-
-    @media (min-width: 600px) {
-      .grid-playlists {
-        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-        gap: 20px;
-      }
-    }
-
     .card {
       background-color: #181818;
-      border-radius: 10px;
-      padding: 14px;
-      text-decoration: none;
-      color: inherit;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
       display: flex;
       flex-direction: column;
-      transition: background-color 0.25s ease, transform 0.2s ease;
-      position: relative;
+      justify-content: space-between;
     }
-
-    .card:hover {
-      background-color: #282828;
-      transform: translateY(-4px);
-    }
-
-    .capa-wrapper {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 6px;
-      overflow: hidden;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.5rem;
-      font-weight: 900;
-      color: rgba(255, 255, 255, 0.9);
-      text-align: center;
-      padding: 10px;
-    }
-
-    .capa-wrapper img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .play-badge {
-      position: absolute;
-      bottom: 8px;
-      right: 8px;
-      width: 40px;
-      height: 40px;
-      background-color: #1DB954;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-      z-index: 2;
-    }
-
-    .play-badge svg {
-      width: 18px;
-      height: 18px;
-      fill: #000000;
-      margin-left: 2px;
-    }
-
-    .tag-estilo {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #1DB954;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
     .card h2 {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-      line-height: 1.3;
+      margin: 0 0 8px 0;
+      font-size: 1.25rem;
+      color: #1DB954;
     }
-
     .card p {
-      font-size: 0.82rem;
-      color: #a7a7a7;
+      margin: 0 0 16px 0;
+      font-size: 0.95rem;
+      color: #b3b3b3;
       line-height: 1.4;
     }
-
-    footer {
-      text-align: center;
-      margin-top: 48px;
-      color: #6a6a6a;
-      font-size: 0.8rem;
+    iframe {
+      border-radius: 12px;
+      border: none;
+      width: 100%;
+      height: 352px;
     }
   </style>
 </head>
 <body>
 
   <div class="container">
-    <header>
-      <h1>Meu <span>Repertório</span></h1>
-      <p>Toque em qualquer estilo para abrir a playlist direto no Spotify</p>
-    </header>
+    <h1>Nossas Playlists</h1>
 
-    <div class="filtros" id="filtros">
-      <button class="filtro-btn ativo" data-categoria="todos">Todos</button>
-      <button class="filtro-btn" data-categoria="sertanejo">Sertanejo</button>
-      <button class="filtro-btn" data-categoria="pagode">Pagode & Samba</button>
-      <button class="filtro-btn" data-categoria="eletronica">Eletrônica</button>
-      <button class="filtro-btn" data-categoria="rock">Rock & Pop</button>
-      <button class="filtro-btn" data-categoria="treino">Treino & Corrida</button>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="🔍 Buscar playlist por nome ou estilo..." onkeyup="filtrarPlaylists()">
     </div>
 
-    <main class="grid-playlists" id="lista-playlists"></main>
+    <div id="noResults" class="no-results">Nenhuma playlist encontrada para essa busca.</div>
 
-    <footer>
-      Criado por tavares-x0 • Playlists selecionadas
-    </footer>
+    <div class="grid-playlists" id="playlistsGrid">
+      
+      <div class="card">
+        <div>
+          <h2>Em Tua Presença 🕊</h2>
+          <p>Músicas de louvor e adoração católica que elevam a alma e renovam a esperança.</p>
+        </div>
+        <iframe data-id="7CEwEx4mYt7VEsilDxgl5V" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>Paredão 2027 Atualizado 🔉</h2>
+          <p>Paredão explode 2027 com músicas de forró atualizadas e os maiores sucessos para agitar.</p>
+        </div>
+        <iframe data-id="0TKqxILGdj00r9hQCD9isf" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>Chora Viola 🪕🤠🌾</h2>
+          <p>Sertanejo raiz e modão das antigas, onde cada moda conta uma história.</p>
+        </div>
+        <iframe data-id="6IfK2kYxd0aFlkJYf5KVSA" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>Torta de Maçã Hit 🎶</h2>
+          <p>Os maiores hits do sertanejo atual e as músicas que estão em alta no momento.</p>
+        </div>
+        <iframe data-id="1p4VkrsooBuu013k0yf76f" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>Jukebox do Rincon 💃</h2>
+          <p>Músicas no estilo do influenciador Rincon para curtir sem parar.</p>
+        </div>
+        <iframe data-id="5gOtslE0I4ONbCtJEtYrI4" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>Bom Dia Funk! 😘</h2>
+          <p>Os melhores funks de vários cantores e os sucessos mais populares do TikTok.</p>
+        </div>
+        <iframe data-id="48eqLumSHuRPaXtCwweI2h" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>Reggae Brasil 🇧🇷</h2>
+          <p>Só as melhores do reggae nacional para relaxar e curtir boas vibrações.</p>
+        </div>
+        <iframe data-id="0Fkuf8bXP98Co3S0Hx26iZ" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>Top Brasil 🔥</h2>
+          <p>Os maiores hits do país reunindo vários gêneros diferentes que estão bombando.</p>
+        </div>
+        <iframe data-id="37i9dQZF1DX0FOF1IUWK1W" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>Radar de Novidades 📡</h2>
+          <p>Os lançamentos mais recentes e singles novos atualizados toda sexta-feira.</p>
+        </div>
+        <iframe data-id="37i9dQZEVXbczrjAcsGNkh" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>Arrocha Mix 💔</h2>
+          <p>Os grandes sucessos do arrocha para sofrer, dançar e cantar junto.</p>
+        </div>
+        <iframe data-id="37i9dQZF1EQuUVqXJiDNjA" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>Sertanejo Mix 🤠</h2>
+          <p>Uma seleção variada com os melhores sucessos do sertanejo.</p>
+        </div>
+        <iframe data-id="37i9dQZF1EQmI5l5ME2ybc" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>Samba Mix 🥁</h2>
+          <p>O melhor do samba e pagode para animar qualquer resenha ou fim de semana.</p>
+        </div>
+        <iframe data-id="37i9dQZF1EQpDawryAAHhO" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>Hits da Internet 🌐</h2>
+          <p>As músicas que viralizaram nas redes sociais e não saem da cabeça.</p>
+        </div>
+        <iframe data-id="37i9dQZF1DXd2wJvXxyJb8" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>AULAS (Rap & Trap) 🎤</h2>
+          <p>O melhor do rap, trap e hip-hop nacional com rimas pesadas e muita batida.</p>
+        </div>
+        <iframe data-id="37i9dQZF1DWSIvbYYt1Dvi" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+
+    </div>
   </div>
 
   <script>
-    const playlists = [
-      {
-        titulo: "Sertanejo Universitário & Modão",
-        estilo: "Sertanejo",
-        categoria: "sertanejo",
-        descricao: "As melhores para churrasco, estrada e fim de semana.",
-        corFundo: "linear-gradient(135deg, #b45309, #78350f)",
-        icone: "🤠",
-        imagem: "",
-        linkSpotify: "https://spotify.com"
-      },
-      {
-        titulo: "Pagode Churrasco & Resenha",
-        estilo: "Pagode & Samba",
-        categoria: "pagode",
-        descricao: "Clássicos dos anos 90 e os sucessos atuais do pagode.",
-        corFundo: "linear-gradient(135deg, #15803d, #064e3b)",
-        icone: "🥁",
-        imagem: "",
-        linkSpotify: "https://spotify.com"
-      },
-      {
-        titulo: "Eletrônica & Bass Boost",
-        estilo: "Eletrônica",
-        categoria: "eletronica",
-        descricao: "Batidas fortes para festa, carro ou som alto.",
-        corFundo: "linear-gradient(135deg, #6d28d9, #312e81)",
-        icone: "🎧",
-        imagem: "",
-        linkSpotify: "https://spotify.com"
-      },
-      {
-        titulo: "Clássicos do Rock",
-        estilo: "Rock & Pop",
-        categoria: "rock",
-        descricao: "Lendas do rock nacional e internacional sem pular faixa.",
-        corFundo: "linear-gradient(135deg, #b91c1c, #450a0a)",
-        icone: "🎸",
-        imagem: "",
-        linkSpotify: "https://spotify.com"
-      },
-      {
-        titulo: "Foco Total no Treino",
-        estilo: "Treino & Corrida",
-        categoria: "treino",
-        descricao: "Energia máxima para academia e corrida.",
-        corFundo: "linear-gradient(135deg, #0369a1, #1e3a8a)",
-        icone: "🔥",
-        imagem: "",
-        linkSpotify: "https://spotify.com"
-      },
-      {
-        titulo: "Pop Hits Internacionais",
-        estilo: "Rock & Pop",
-        categoria: "rock",
-        descricao: "As mais tocadas no mundo inteiro.",
-        corFundo: "linear-gradient(135deg, #be185d, #701a75)",
-        icone: "🎤",
-        imagem: "",
-        linkSpotify: "https://spotify.com"
-      }
-    ];
-
-    const container = document.getElementById('lista-playlists');
-    const botoes = document.querySelectorAll('.filtro-btn');
-
-    function renderizarPlaylists(filtro) {
-      container.innerHTML = '';
-
-      const filtradas = filtro === 'todos'
-        ? playlists
-        : playlists.filter(item => item.categoria === filtro);
-
-      filtradas.forEach(item => {
-        const card = document.createElement('a');
-        card.className = 'card';
-        card.href = item.linkSpotify;
-        card.target = '_blank';
-        card.rel = 'noopener noreferrer';
-
-        const imgHtml = item.imagem ? `<img src="${item.imagem}" alt="${item.titulo}" loading="lazy">` : '';
-
-        card.innerHTML = `
-          <div class="capa-wrapper" style="background: ${item.corFundo}">
-            <span>${item.icone}</span>
-            ${imgHtml}
-            <div class="play-badge">
-              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            </div>
-          </div>
-          <span class="tag-estilo">${item.estilo}</span>
-          <h2>${item.titulo}</h2>
-          <p>${item.descricao}</p>
-        `;
-
-        container.appendChild(card);
-      });
-    }
-
-    botoes.forEach(btn => {
-      btn.addEventListener('click', () => {
-        botoes.forEach(b => b.classList.remove('ativo'));
-        btn.classList.add('ativo');
-        renderizarPlaylists(btn.dataset.categoria);
-      });
+    const dominio = 'https://spotify.com';
+    const caminho = '/embed/playlist/';
+    document.querySelectorAll('iframe[data-id]').forEach(iframe => {
+      const id = iframe.getAttribute('data-id');
+      iframe.src = 'https://' + dominio + caminho + id + '?utm_source=generator';
     });
 
-    renderizarPlaylists('todos');
+    function filtrarPlaylists() {
+      const input = document.getElementById('searchInput');
+      const filtro = input.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, "");
+      const cards = document.querySelectorAll('.grid-playlists .card');
+      let visiveis = 0;
+
+      cards.forEach(card => {
+        const titulo = card.querySelector('h2').innerText.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, "");
+        const descricao = card.querySelector('p').innerText.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, "");
+
+        if (titulo.includes(filtro) || descricao.includes(filtro)) {
+          card.style.display = 'flex';
+          visiveis++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('noResults').style.display = visiveis === 0 ? 'block' : 'none';
+    }
   </script>
+
 </body>
 </html>

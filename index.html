@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Repertório Musical | Playlists Spotify</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #121212;
+      color: #ffffff;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    header h1 span {
+      color: #1DB954;
+    }
+
+    header p {
+      color: #b3b3b3;
+      font-size: 0.95rem;
+    }
+
+    .filtros {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .filtro-btn {
+      background-color: #282828;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filtro-btn:hover, .filtro-btn.ativo {
+      background-color: #1DB954;
+      color: #000000;
+    }
+
+    .grid-playlists {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .grid-playlists {
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 20px;
+      }
+    }
+
+    .card {
+      background-color: #181818;
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, transform 0.2s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      background-color: #282828;
+      transform: translateY(-4px);
+    }
+
+    .capa-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.9);
+      text-align: center;
+      padding: 10px;
+    }
+
+    .capa-wrapper img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .play-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 40px;
+      height: 40px;
+      background-color: #1DB954;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      z-index: 2;
+    }
+
+    .play-badge svg {
+      width: 18px;
+      height: 18px;
+      fill: #000000;
+      margin-left: 2px;
+    }
+
+    .tag-estilo {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #1DB954;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .card p {
+      font-size: 0.82rem;
+      color: #a7a7a7;
+      line-height: 1.4;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      color: #6a6a6a;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Meu <span>Repertório</span></h1>
+      <p>Toque em qualquer estilo para abrir a playlist direto no Spotify</p>
+    </header>
+
+    <div class="filtros" id="filtros">
+      <button class="filtro-btn ativo" data-categoria="todos">Todos</button>
+      <button class="filtro-btn" data-categoria="sertanejo">Sertanejo</button>
+      <button class="filtro-btn" data-categoria="pagode">Pagode & Samba</button>
+      <button class="filtro-btn" data-categoria="eletronica">Eletrônica</button>
+      <button class="filtro-btn" data-categoria="rock">Rock & Pop</button>
+      <button class="filtro-btn" data-categoria="treino">Treino & Corrida</button>
+    </div>
+
+    <main class="grid-playlists" id="lista-playlists"></main>
+
+    <footer>
+      Criado por tavares-x0 • Playlists selecionadas
+    </footer>
+  </div>
+
+  <script>
+    const playlists = [
+      {
+        titulo: "Sertanejo Universitário & Modão",
+        estilo: "Sertanejo",
+        categoria: "sertanejo",
+        descricao: "As melhores para churrasco, estrada e fim de semana.",
+        corFundo: "linear-gradient(135deg, #b45309, #78350f)",
+        icone: "🤠",
+        imagem: "",
+        linkSpotify: "https://spotify.com"
+      },
+      {
+        titulo: "Pagode Churrasco & Resenha",
+        estilo: "Pagode & Samba",
+        categoria: "pagode",
+        descricao: "Clássicos dos anos 90 e os sucessos atuais do pagode.",
+        corFundo: "linear-gradient(135deg, #15803d, #064e3b)",
+        icone: "🥁",
+        imagem: "",
+        linkSpotify: "https://spotify.com"
+      },
+      {
+        titulo: "Eletrônica & Bass Boost",
+        estilo: "Eletrônica",
+        categoria: "eletronica",
+        descricao: "Batidas fortes para festa, carro ou som alto.",
+        corFundo: "linear-gradient(135deg, #6d28d9, #312e81)",
+        icone: "🎧",
+        imagem: "",
+        linkSpotify: "https://spotify.com"
+      },
+      {
+        titulo: "Clássicos do Rock",
+        estilo: "Rock & Pop",
+        categoria: "rock",
+        descricao: "Lendas do rock nacional e internacional sem pular faixa.",
+        corFundo: "linear-gradient(135deg, #b91c1c, #450a0a)",
+        icone: "🎸",
+        imagem: "",
+        linkSpotify: "https://spotify.com"
+      },
+      {
+        titulo: "Foco Total no Treino",
+        estilo: "Treino & Corrida",
+        categoria: "treino",
+        descricao: "Energia máxima para academia e corrida.",
+        corFundo: "linear-gradient(135deg, #0369a1, #1e3a8a)",
+        icone: "🔥",
+        imagem: "",
+        linkSpotify: "https://spotify.com"
+      },
+      {
+        titulo: "Pop Hits Internacionais",
+        estilo: "Rock & Pop",
+        categoria: "rock",
+        descricao: "As mais tocadas no mundo inteiro.",
+        corFundo: "linear-gradient(135deg, #be185d, #701a75)",
+        icone: "🎤",
+        imagem: "",
+        linkSpotify: "https://spotify.com"
+      }
+    ];
+
+    const container = document.getElementById('lista-playlists');
+    const botoes = document.querySelectorAll('.filtro-btn');
+
+    function renderizarPlaylists(filtro) {
+      container.innerHTML = '';
+
+      const filtradas = filtro === 'todos'
+        ? playlists
+        : playlists.filter(item => item.categoria === filtro);
+
+      filtradas.forEach(item => {
+        const card = document.createElement('a');
+        card.className = 'card';
+        card.href = item.linkSpotify;
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+
+        const imgHtml = item.imagem ? `<img src="${item.imagem}" alt="${item.titulo}" loading="lazy">` : '';
+
+        card.innerHTML = `
+          <div class="capa-wrapper" style="background: ${item.corFundo}">
+            <span>${item.icone}</span>
+            ${imgHtml}
+            <div class="play-badge">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+          <span class="tag-estilo">${item.estilo}</span>
+          <h2>${item.titulo}</h2>
+          <p>${item.descricao}</p>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    botoes.forEach(btn => {
+      btn.addEventListener('click', () => {
+        botoes.forEach(b => b.classList.remove('ativo'));
+        btn.classList.add('ativo');
+        renderizarPlaylists(btn.dataset.categoria);
+      });
+    });
+
+    renderizarPlaylists('todos');
+  </script>
+</body>
+</html>
